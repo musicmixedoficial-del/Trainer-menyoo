@@ -1,0 +1,16 @@
+name: trainer
+on: [workflow_dispatch]
+jobs:
+  so:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build trainer doang
+        run: |
+          "$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang++" \
+            -shared -fPIC -O2 -std=c++17 -static-libstdc++ trainer/menu.cpp -o trainer.so
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trainer
+          path: trainer.so
+          
